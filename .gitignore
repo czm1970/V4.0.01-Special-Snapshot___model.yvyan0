@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.pytest_cache/
+checkpoints/
+config.json
+workspace/
+operation-log.jsonl
+data/raw_alpaca_zh_51k.json

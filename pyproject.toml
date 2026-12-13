@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tiny-chat-gpt"
+version = "4.0.1"
+description = "Train a small Chinese chat language model from random initialization"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+dependencies = ["torch>=2.7"]
+
+[project.optional-dependencies]
+dev = [
+  "basedpyright>=1.31",
+  "pytest>=8.4",
+  "pytest-cov>=6.2",
+  "ruff>=0.12",
+  "ty>=0.0.1a16",
+]
+
+[project.scripts]
+tiny-chat = "tiny_chat.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tiny_chat", "src/local_claw"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "SIM", "UP", "W"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["tiny_chat"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.basedpyright]
+include = ["src", "tests"]
+pythonVersion = "3.10"
+typeCheckingMode = "standard"
+
