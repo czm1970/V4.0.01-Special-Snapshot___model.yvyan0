@@ -1,6 +1,2 @@
 @echo off
-setlocal
-cd /d "%~dp0"
-set "PYTHONPATH=src"
-.venv\Scripts\python.exe -m tiny_chat check
-pause
+"%~dp0src\windows_runtime.bat" -m tiny_chat check
